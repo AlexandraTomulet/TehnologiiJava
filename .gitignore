@@ -1,0 +1,9 @@
+# Maven
+Lab1/target/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Compiled files
+*.class
