@@ -1,9 +1,37 @@
 # Maven
-Lab1/target/
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+.flattened-pom.xml
 
-# IntelliJ
+# IntelliJ IDEA
 .idea/
 *.iml
+*.iws
+*.ipr
+out/
 
-# Compiled files
+# Java
 *.class
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# Local environment / secrets
+.env
+.env.*
