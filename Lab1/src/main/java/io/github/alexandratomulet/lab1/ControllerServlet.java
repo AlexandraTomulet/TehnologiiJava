@@ -15,14 +15,6 @@ public class ControllerServlet extends HttpServlet {
                          HttpServletResponse response)
             throws ServletException, IOException {
 
-        System.out.println("===== NEW REQUEST =====");
-        System.out.println("Method: " + request.getMethod());
-        System.out.println("Client IP: " + request.getRemoteAddr());
-        System.out.println("User-Agent: " + request.getHeader("User-Agent"));
-        System.out.println("Languages: " + request.getHeader("Accept-Language"));
-        System.out.println("Page parameter: " + request.getParameter("page"));
-        System.out.println("=======================");
-
         String page = request.getParameter("page");
 
         String userAgent = request.getHeader("User-Agent");
@@ -84,5 +76,13 @@ public class ControllerServlet extends HttpServlet {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST,
                     "Invalid page parameter");
         }
+
+        System.out.println("===== NEW REQUEST =====");
+        System.out.println("Method: " + request.getMethod());
+        System.out.println("Client IP: " + request.getRemoteAddr());
+        System.out.println("User-Agent: " + request.getHeader("User-Agent"));
+        System.out.println("Languages: " + request.getHeader("Accept-Language"));
+        System.out.println("Page parameter: " + request.getParameter("page"));
+        System.out.println("=======================");
     }
 }

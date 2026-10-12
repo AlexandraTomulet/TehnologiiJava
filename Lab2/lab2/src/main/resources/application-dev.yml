@@ -1,0 +1,9 @@
+
+greeting:
+  message: "Welcome to Coffee Site - DEV!"
+
+app:
+  coffee-shop:
+    environment: "Development"
+    menu-file: "menu-dev.csv"
+    menu-format: "csv"

@@ -1,0 +1,9 @@
+
+greeting:
+  message: "Welcome to Coffee Site - PROD!"
+
+app:
+  coffee-shop:
+    environment: "Production"
+    menu-file: "menu-prod.csv"
+    menu-format: "csv"
