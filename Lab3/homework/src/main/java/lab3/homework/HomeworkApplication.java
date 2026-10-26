@@ -26,6 +26,7 @@ public class HomeworkApplication {
 			System.out.println("\n--- Library Management Demo ---");
 
 			borrowingService.borrowBook(1, 1);
+			//borrowingService.borrowBook(2, 1);
 			borrowingService.borrowBook(1, 2);
 
 			try {
