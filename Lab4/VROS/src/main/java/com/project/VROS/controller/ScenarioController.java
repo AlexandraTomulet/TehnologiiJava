@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 
@@ -49,10 +50,10 @@ public class ScenarioController {
                                 "Scenario not found: " + id));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<ScenarioResponse> create(
             @Valid @RequestBody ScenarioRequest request) {
-
         Scenario saved = service.create(
                 request.name(),
                 request.vehicleIds(),
@@ -63,11 +64,11 @@ public class ScenarioController {
                 .body(toResponse(saved));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public ScenarioResponse update(
             @PathVariable Long id,
             @Valid @RequestBody ScenarioRequest request) {
-
         return toResponse(service.update(
                 id,
                 request.name(),
@@ -76,6 +77,7 @@ public class ScenarioController {
         ));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         if (service.findById(id).isEmpty()) {

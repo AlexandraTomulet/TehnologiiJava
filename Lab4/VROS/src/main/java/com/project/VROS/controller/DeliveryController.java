@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 
@@ -46,6 +47,7 @@ public class DeliveryController {
                                 "Delivery not found: " + id));
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'CUSTOMER')")
     @PostMapping
     public ResponseEntity<DeliveryResponse> create(
             @Valid @RequestBody DeliveryRequest request) {
@@ -59,6 +61,7 @@ public class DeliveryController {
                 .body(toResponse(saved));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public DeliveryResponse update(
             @PathVariable Long id,
@@ -71,6 +74,7 @@ public class DeliveryController {
         ));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         if (service.findById(id).isEmpty()) {

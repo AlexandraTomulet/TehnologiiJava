@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 import java.util.Arrays;
@@ -70,10 +71,10 @@ public class CustomerController {
                                 "Customer not found: " + id));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<CustomerResponse> create(
             @Valid @RequestBody CustomerRequest request) {
-
         Customer customer = new Customer(
                 request.name(), request.email(), request.phone(),
                 request.address(), request.coordinates()
@@ -85,11 +86,11 @@ public class CustomerController {
                 .body(toResponse(saved));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public CustomerResponse update(
             @PathVariable Long id,
             @Valid @RequestBody CustomerRequest request) {
-
         Customer customer = service.findById(id)
                 .orElseThrow(() ->
                         new com.project.VROS.exception.ResourceNotFoundException(
@@ -104,6 +105,7 @@ public class CustomerController {
         return toResponse(service.save(customer));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         if (service.findById(id).isEmpty()) {

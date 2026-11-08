@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 
@@ -41,6 +42,7 @@ public class VehicleController {
                                 "Vehicle not found: " + id));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<VehicleResponse> create(
             @Valid @RequestBody VehicleRequest request) {
@@ -51,11 +53,11 @@ public class VehicleController {
                 .body(toResponse(saved));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public VehicleResponse update(
             @PathVariable Long id,
             @Valid @RequestBody VehicleRequest request) {
-
         Vehicle vehicle = service.findById(id)
                 .orElseThrow(() ->
                         new com.project.VROS.exception.ResourceNotFoundException(
@@ -67,6 +69,7 @@ public class VehicleController {
         return toResponse(service.save(vehicle));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         if (service.findById(id).isEmpty()) {

@@ -27,6 +27,10 @@ public class Customer {
     @Column(nullable = false, length = 100)
     private String coordinates;
 
+    @OneToOne
+    @JoinColumn(name = "user_id", unique = true)
+    private User user;
+
     @OneToMany(mappedBy = "customer")
     private List<Delivery> deliveries = new ArrayList<>();
 
@@ -96,5 +100,13 @@ public class Customer {
                 + ", name='" + name + '\''
                 + ", email='" + email + '\''
                 + '}';
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }
