@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.access.prepost.PreAuthorize;
+import com.project.VROS.messaging.service.OptimizationRequestService;
 
 import java.util.List;
 
@@ -17,9 +18,13 @@ import java.util.List;
 public class ScenarioController {
 
     private final ScenarioService service;
+    private final OptimizationRequestService optimizationRequestService;
 
-    public ScenarioController(ScenarioService service) {
+    public ScenarioController(
+            ScenarioService service,
+            OptimizationRequestService optimizationRequestService) {
         this.service = service;
+        this.optimizationRequestService = optimizationRequestService;
     }
 
     private ScenarioResponse toResponse(Scenario s) {
@@ -87,5 +92,15 @@ public class ScenarioController {
 
         service.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping("/{id}/optimize")
+    public ResponseEntity<String> optimize(@PathVariable Long id) {
+
+        optimizationRequestService.submitOptimization(id);
+
+        return ResponseEntity.accepted()
+                .body("Optimization request submitted for scenario: " + id);
     }
 }
